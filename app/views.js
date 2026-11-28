@@ -20,10 +20,14 @@ function indicatorCard(ind) {
   </article>`;
 }
 
+// Release sections point at the site's real routes: Poverty and Labour
+// live on the jobs page, Trade on the economy page.
+const SECTION_ROUTES = { population: 'population', economy: 'economy', prices: 'prices', labour: 'labour', poverty: 'labour', trade: 'economy' };
+
 export function home() {
   const cards = INDICATORS.map(indicatorCard).join('');
   const releases = RELEASES.map(
-    (r) => `<li><span class="rel-date">${escape(r.date)}</span> <a href="#/${r.section.toLowerCase()}">${escape(r.title)}</a></li>`,
+    (r) => `<li><span class="rel-date">${escape(r.date)}</span> <a href="#/${SECTION_ROUTES[r.section.toLowerCase()] ?? ''}">${escape(r.title)}</a></li>`,
   ).join('');
   return `<section class="hero">
     <p class="eyebrow">Indonesia &middot; Official statistics, 2020&ndash;2024</p>
