@@ -1,0 +1,238 @@
+/* NusaStat: a plain, high-contrast design in deep teal and warm amber.
+   System fonts only, no network. Layout is one column on a phone, two
+   columns for the chart panels on a desktop. */
+
+:root {
+  --teal: #0f766e;
+  --teal-dark: #115e59;
+  --amber: #b45309;
+  --ink: #1c1917;
+  --muted: #57534e;
+  --line: #e7e5e4;
+  --paper: #fafaf9;
+  --card: #ffffff;
+  --soft: #f0fdfa;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+header {
+  background: var(--teal-dark);
+  color: #fff;
+  padding: 0 20px;
+}
+header .wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 28px;
+  padding: 14px 0;
+}
+.brand {
+  color: #fff;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  text-decoration: none;
+  margin-right: auto;
+}
+.brand span { color: #fbbf24; }
+header nav { display: flex; flex-wrap: wrap; gap: 4px 4px; }
+header nav a {
+  color: #ccfbf1;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 15px;
+}
+header nav a:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+header nav a.current { background: #fff; color: var(--teal-dark); font-weight: 700; }
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+}
+
+h1 { font-size: 34px; line-height: 1.15; margin: 0 0 10px; }
+h2 { font-size: 22px; margin: 0 0 12px; }
+h3 { font-size: 16px; margin: 0 0 4px; color: var(--muted); font-weight: 700; }
+a { color: var(--teal); }
+a:hover { color: var(--teal-dark); }
+
+.hero {
+  background: var(--soft);
+  border: 1px solid #ccfbf1;
+  border-radius: 14px;
+  padding: 28px;
+  margin-bottom: 28px;
+}
+.hero h1 { font-size: 40px; }
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--teal);
+  margin: 0 0 8px;
+}
+.lede { font-size: 19px; color: #44403c; max-width: 720px; }
+.quick { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.quick a {
+  background: var(--teal);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 9px 16px;
+  border-radius: 8px;
+}
+.quick a:hover { background: var(--teal-dark); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.card .big { font-size: 34px; font-weight: 800; margin: 2px 0; color: var(--teal-dark); }
+.card .big span { font-size: 16px; font-weight: 600; color: var(--muted); }
+.card .meta { margin: 0; font-size: 13px; color: var(--muted); }
+.card .note { margin: 8px 0 0; font-size: 14px; color: #44403c; }
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-bottom: 18px;
+}
+.split .panel { margin-bottom: 0; }
+
+.source { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+.hint { font-size: 14px; color: var(--muted); }
+.crumb { margin: 0 0 12px; }
+.crumb a { text-decoration: none; }
+
+.chart-switch { display: flex; gap: 8px; margin-bottom: 10px; }
+.chart-switch button {
+  border: 1px solid var(--teal);
+  background: #fff;
+  color: var(--teal);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.chart-switch button.active { background: var(--teal); color: #fff; }
+
+svg { width: 100%; height: auto; display: block; }
+.chart-axis { stroke: #d6d3d1; stroke-width: 1; }
+.chart-value { font-size: 13px; font-weight: 700; fill: var(--ink); }
+.chart-label { font-size: 12px; fill: var(--muted); }
+.chart-unit { font-size: 12px; fill: var(--muted); }
+
+.hbar-row {
+  display: grid;
+  grid-template-columns: 150px 1fr 64px;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+}
+.hbar-label { font-size: 14px; }
+.hbar-track {
+  background: #f5f5f4;
+  border-radius: 999px;
+  height: 14px;
+  overflow: hidden;
+}
+.hbar-fill { display: block; height: 100%; border-radius: 999px; }
+.hbar-value { font-weight: 700; text-align: right; }
+
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); }
+th { font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); }
+td.num, th .num { text-align: right; }
+td.num { font-variant-numeric: tabular-nums; font-weight: 600; }
+th button {
+  all: unset;
+  cursor: pointer;
+  color: var(--muted);
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+}
+th button:hover { color: var(--teal); }
+
+.search { display: block; margin: 12px 0; font-size: 14px; font-weight: 700; }
+.search input {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin-top: 6px;
+  padding: 9px 12px;
+  font: inherit;
+  font-weight: 400;
+  border: 1px solid #d6d3d1;
+  border-radius: 8px;
+}
+
+.releases { list-style: none; padding: 0; margin: 0; }
+.releases li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.releases li:last-child { border-bottom: none; }
+.rel-date {
+  display: inline-block;
+  min-width: 76px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--amber);
+}
+.sources li { margin-bottom: 10px; }
+
+footer {
+  border-top: 1px solid var(--line);
+  background: #fff;
+  color: var(--muted);
+  font-size: 14px;
+  padding: 20px;
+  text-align: center;
+}
+footer p { max-width: 1080px; margin: 0 auto; }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .hero h1 { font-size: 30px; }
+  h1 { font-size: 28px; }
+  .grid { grid-template-columns: 1fr 1fr; }
+  .split { grid-template-columns: 1fr; }
+  .hbar-row { grid-template-columns: 110px 1fr 56px; }
+  header .wrap { gap: 4px 16px; }
+}
+@media (max-width: 480px) {
+  .grid { grid-template-columns: 1fr; }
+  main { padding: 20px 14px 36px; }
+}
